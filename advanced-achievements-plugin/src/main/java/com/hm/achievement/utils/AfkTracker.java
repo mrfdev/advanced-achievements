@@ -2,6 +2,7 @@ package com.hm.achievement.utils;
 
 import com.hm.achievement.AdvancedAchievements;
 import io.papermc.paper.event.player.AsyncChatEvent;
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import jakarta.inject.Inject;
 import java.util.Map;
 import java.util.UUID;
@@ -13,7 +14,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -80,7 +80,7 @@ public class AfkTracker implements Listener {
     }
 
     @EventHandler
-    public void onPlayerAnimation(final @NonNull PlayerAnimationEvent event) {
+    public void onPlayerAnimation(final @NonNull PlayerArmSwingEvent event) {
         recordActivity(event.getPlayer());
     }
 
