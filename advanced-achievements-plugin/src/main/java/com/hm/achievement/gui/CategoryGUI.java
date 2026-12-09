@@ -11,6 +11,8 @@ import com.hm.achievement.domain.Reward;
 import com.hm.achievement.lifecycle.Reloadable;
 import com.hm.achievement.utils.ColorHelper;
 import com.hm.achievement.utils.StringHelper;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.inject.Singleton;
@@ -280,6 +282,7 @@ public class CategoryGUI implements Reloadable {
         itemMeta.displayName(ColorHelper.convertAmpersandToComponent(displayName));
         itemMeta.lore(lore);
         achItem.setItemMeta(itemMeta);
+        achItem.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().splitLines(false).build());
         if (configNumberedItemsInList) {
             achItem.setAmount(seriesIndex + 1);
         }
