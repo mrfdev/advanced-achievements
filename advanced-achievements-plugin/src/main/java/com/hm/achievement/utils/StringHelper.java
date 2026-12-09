@@ -7,7 +7,6 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -44,7 +43,6 @@ public class StringHelper {
         return String.join(" ", words);
     }
 
-    @Contract("null -> null")
     public static String unescapeJava(String input) {
         if (input == null) return null;
         StringBuilder sb = new StringBuilder();
@@ -67,7 +65,6 @@ public class StringHelper {
         return sb.toString();
     }
 
-    @Contract("null -> null")
     public static String escapeJson(String input) {
         if (input == null) return null;
         StringBuilder sb = new StringBuilder(input.length());

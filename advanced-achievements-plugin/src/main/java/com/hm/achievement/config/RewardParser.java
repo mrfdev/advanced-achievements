@@ -38,7 +38,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.RegisteredServiceProvider;
-import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -113,7 +112,6 @@ public class RewardParser {
         return new Reward(Collections.singletonList(listText), Collections.singletonList(chatText), rewarder);
     }
 
-    @Contract("_ -> new")
     private @NonNull Reward parseItemReward(@NonNull ConfigurationSection configSection) {
         List<String> listTexts = new ArrayList<>();
         List<Component> chatTexts = new ArrayList<>();

@@ -7,7 +7,6 @@ import net.kyori.adventure.text.Component;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -29,7 +28,6 @@ public class CommandPagination {
     private final int size;
     private final int maxPage;
 
-    @Contract(pure = true)
     public CommandPagination(@NonNull List<Component> toPaginate, int perPage, YamlConfiguration langConfig) {
         this.toPaginate = toPaginate;
         size = toPaginate.size();
